@@ -1,0 +1,482 @@
+[
+ {
+  "mis": false,
+  "t_min": 1200,
+  "twin_prior": {
+   "success": 3,
+   "flagA": null,
+   "flagB": null
+  },
+  "twin_insitu": {
+   "success": 3,
+   "flagA": null,
+   "flagB": null
+  },
+  "gp_bo": {
+   "success": null
+  },
+  "sweep": {
+   "success": 9
+  }
+ },
+ {
+  "mis": false,
+  "t_min": 1250,
+  "twin_prior": {
+   "success": 3,
+   "flagA": null,
+   "flagB": null
+  },
+  "twin_insitu": {
+   "success": 2,
+   "flagA": null,
+   "flagB": null
+  },
+  "gp_bo": {
+   "success": 6
+  },
+  "sweep": {
+   "success": 10
+  }
+ },
+ {
+  "mis": false,
+  "t_min": 1200,
+  "twin_prior": {
+   "success": 1,
+   "flagA": null,
+   "flagB": null
+  },
+  "twin_insitu": {
+   "success": 2,
+   "flagA": null,
+   "flagB": null
+  },
+  "gp_bo": {
+   "success": 3
+  },
+  "sweep": {
+   "success": 8
+  }
+ },
+ {
+  "mis": false,
+  "t_min": 1300,
+  "twin_prior": {
+   "success": 3,
+   "flagA": null,
+   "flagB": null
+  },
+  "twin_insitu": {
+   "success": 1,
+   "flagA": null,
+   "flagB": null
+  },
+  "gp_bo": {
+   "success": 2
+  },
+  "sweep": {
+   "success": null
+  }
+ },
+ {
+  "mis": false,
+  "t_min": 1150,
+  "twin_prior": {
+   "success": 2,
+   "flagA": null,
+   "flagB": null
+  },
+  "twin_insitu": {
+   "success": 2,
+   "flagA": null,
+   "flagB": null
+  },
+  "gp_bo": {
+   "success": 6
+  },
+  "sweep": {
+   "success": 8
+  }
+ },
+ {
+  "mis": false,
+  "t_min": 1250,
+  "twin_prior": {
+   "success": 2,
+   "flagA": null,
+   "flagB": null
+  },
+  "twin_insitu": {
+   "success": 1,
+   "flagA": null,
+   "flagB": null
+  },
+  "gp_bo": {
+   "success": 7
+  },
+  "sweep": {
+   "success": 9
+  }
+ },
+ {
+  "mis": false,
+  "t_min": 1200,
+  "twin_prior": {
+   "success": 2,
+   "flagA": null,
+   "flagB": null
+  },
+  "twin_insitu": {
+   "success": 3,
+   "flagA": null,
+   "flagB": null
+  },
+  "gp_bo": {
+   "success": 5
+  },
+  "sweep": {
+   "success": 9
+  }
+ },
+ {
+  "mis": false,
+  "t_min": 1250,
+  "twin_prior": {
+   "success": 3,
+   "flagA": null,
+   "flagB": null
+  },
+  "twin_insitu": {
+   "success": 3,
+   "flagA": null,
+   "flagB": null
+  },
+  "gp_bo": {
+   "success": 6
+  },
+  "sweep": {
+   "success": 10
+  }
+ },
+ {
+  "mis": false,
+  "t_min": null,
+  "twin_prior": {
+   "success": null,
+   "flagA": 2,
+   "flagB": null
+  },
+  "twin_insitu": {
+   "success": null,
+   "flagA": null,
+   "flagB": null
+  },
+  "gp_bo": {
+   "success": null
+  },
+  "sweep": {
+   "success": null
+  }
+ },
+ {
+  "mis": false,
+  "t_min": 1200,
+  "twin_prior": {
+   "success": 9,
+   "flagA": null,
+   "flagB": null
+  },
+  "twin_insitu": {
+   "success": 3,
+   "flagA": null,
+   "flagB": null
+  },
+  "gp_bo": {
+   "success": null
+  },
+  "sweep": {
+   "success": 10
+  }
+ },
+ {
+  "mis": false,
+  "t_min": 1150,
+  "twin_prior": {
+   "success": 1,
+   "flagA": null,
+   "flagB": null
+  },
+  "twin_insitu": {
+   "success": 4,
+   "flagA": null,
+   "flagB": null
+  },
+  "gp_bo": {
+   "success": null
+  },
+  "sweep": {
+   "success": 8
+  }
+ },
+ {
+  "mis": false,
+  "t_min": 1350,
+  "twin_prior": {
+   "success": 3,
+   "flagA": 1,
+   "flagB": null
+  },
+  "twin_insitu": {
+   "success": 1,
+   "flagA": null,
+   "flagB": null
+  },
+  "gp_bo": {
+   "success": 9
+  },
+  "sweep": {
+   "success": null
+  }
+ },
+ {
+  "mis": false,
+  "t_min": 1350,
+  "twin_prior": {
+   "success": null,
+   "flagA": null,
+   "flagB": null
+  },
+  "twin_insitu": {
+   "success": 2,
+   "flagA": null,
+   "flagB": null
+  },
+  "gp_bo": {
+   "success": 9
+  },
+  "sweep": {
+   "success": null
+  }
+ },
+ {
+  "mis": false,
+  "t_min": null,
+  "twin_prior": {
+   "success": null,
+   "flagA": null,
+   "flagB": 3
+  },
+  "twin_insitu": {
+   "success": null,
+   "flagA": null,
+   "flagB": null
+  },
+  "gp_bo": {
+   "success": null
+  },
+  "sweep": {
+   "success": null
+  }
+ },
+ {
+  "mis": false,
+  "t_min": 1200,
+  "twin_prior": {
+   "success": 2,
+   "flagA": null,
+   "flagB": null
+  },
+  "twin_insitu": {
+   "success": 2,
+   "flagA": null,
+   "flagB": null
+  },
+  "gp_bo": {
+   "success": 7
+  },
+  "sweep": {
+   "success": 9
+  }
+ },
+ {
+  "mis": false,
+  "t_min": 1200,
+  "twin_prior": {
+   "success": 4,
+   "flagA": null,
+   "flagB": null
+  },
+  "twin_insitu": {
+   "success": 1,
+   "flagA": null,
+   "flagB": null
+  },
+  "gp_bo": {
+   "success": 5
+  },
+  "sweep": {
+   "success": 9
+  }
+ },
+ {
+  "mis": false,
+  "t_min": 1200,
+  "twin_prior": {
+   "success": 3,
+   "flagA": null,
+   "flagB": null
+  },
+  "twin_insitu": {
+   "success": 1,
+   "flagA": null,
+   "flagB": null
+  },
+  "gp_bo": {
+   "success": 5
+  },
+  "sweep": {
+   "success": 8
+  }
+ },
+ {
+  "mis": false,
+  "t_min": 1300,
+  "twin_prior": {
+   "success": 2,
+   "flagA": null,
+   "flagB": null
+  },
+  "twin_insitu": {
+   "success": 5,
+   "flagA": null,
+   "flagB": null
+  },
+  "gp_bo": {
+   "success": 6
+  },
+  "sweep": {
+   "success": null
+  }
+ },
+ {
+  "mis": true,
+  "t_min": null,
+  "twin_prior": {
+   "success": null,
+   "flagA": 2,
+   "flagB": 2
+  },
+  "twin_insitu": {
+   "success": null,
+   "flagA": 2,
+   "flagB": 2
+  },
+  "gp_bo": {
+   "success": null
+  },
+  "sweep": {
+   "success": null
+  }
+ },
+ {
+  "mis": true,
+  "t_min": null,
+  "twin_prior": {
+   "success": null,
+   "flagA": 2,
+   "flagB": 3
+  },
+  "twin_insitu": {
+   "success": null,
+   "flagA": 2,
+   "flagB": 4
+  },
+  "gp_bo": {
+   "success": null
+  },
+  "sweep": {
+   "success": null
+  }
+ },
+ {
+  "mis": true,
+  "t_min": null,
+  "twin_prior": {
+   "success": null,
+   "flagA": 4,
+   "flagB": 2
+  },
+  "twin_insitu": {
+   "success": null,
+   "flagA": 2,
+   "flagB": 3
+  },
+  "gp_bo": {
+   "success": null
+  },
+  "sweep": {
+   "success": null
+  }
+ },
+ {
+  "mis": true,
+  "t_min": null,
+  "twin_prior": {
+   "success": null,
+   "flagA": 2,
+   "flagB": 4
+  },
+  "twin_insitu": {
+   "success": null,
+   "flagA": null,
+   "flagB": 2
+  },
+  "gp_bo": {
+   "success": null
+  },
+  "sweep": {
+   "success": null
+  }
+ },
+ {
+  "mis": true,
+  "t_min": null,
+  "twin_prior": {
+   "success": null,
+   "flagA": 2,
+   "flagB": 2
+  },
+  "twin_insitu": {
+   "success": null,
+   "flagA": 3,
+   "flagB": 3
+  },
+  "gp_bo": {
+   "success": null
+  },
+  "sweep": {
+   "success": null
+  }
+ },
+ {
+  "mis": true,
+  "t_min": null,
+  "twin_prior": {
+   "success": null,
+   "flagA": 4,
+   "flagB": 3
+  },
+  "twin_insitu": {
+   "success": null,
+   "flagA": 3,
+   "flagB": 4
+  },
+  "gp_bo": {
+   "success": null
+  },
+  "sweep": {
+   "success": null
+  }
+ }
+]
