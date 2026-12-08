@@ -1,0 +1,62 @@
+{
+ "BaO": {
+  "x": 1.0,
+  "E_cation": -11.83568718669387,
+  "V_cation": 4.410574285436774e-29,
+  "atoms_per_cation": 2.0,
+  "ef_atom_dft": -2.7915166350000025,
+  "mp_id": "mp-aaaaabzq",
+  "dE_rxn_atom_mlip": 0.0,
+  "dE_rxn_atom_dft": 0.0
+ },
+ "TiO2": {
+  "x": 0.0,
+  "E_cation": -26.913997156847035,
+  "V_cation": 3.5266012387905436e-29,
+  "atoms_per_cation": 3.0,
+  "ef_atom_dft": -3.5080554519444447,
+  "mp_id": "mp-aaaaaapa",
+  "dE_rxn_atom_mlip": 0.0,
+  "dE_rxn_atom_dft": 0.0
+ },
+ "Ba2TiO4": {
+  "x": 0.6666666666666666,
+  "E_cation": -17.52759028571696,
+  "V_cation": 4.308590028204651e-29,
+  "atoms_per_cation": 2.3333333333333335,
+  "ef_atom_dft": -3.3807334583333346,
+  "mp_id": "mp-aaaaafar",
+  "dE_rxn_atom_mlip": -0.2853427609880157,
+  "dE_rxn_atom_dft": -0.2821287589285712
+ },
+ "BaTiO3": {
+  "x": 0.5,
+  "E_cation": -20.031707637599435,
+  "V_cation": 3.380019333128033e-29,
+  "atoms_per_cation": 2.5,
+  "ef_atom_dft": -3.479427548666667,
+  "mp_id": "mp-aaaaaiof",
+  "dE_rxn_atom_mlip": -0.2627461863315929,
+  "dE_rxn_atom_dft": -0.2579876234999993
+ },
+ "BaTi2O5": {
+  "x": 0.3333333333333333,
+  "E_cation": -22.42539651861321,
+  "V_cation": 3.989107807113387e-29,
+  "atoms_per_cation": 2.6666666666666665,
+  "ef_atom_dft": -3.5240789402083967,
+  "mp_id": "mp-aaabftrr",
+  "dE_rxn_atom_mlip": -0.20156350693146008,
+  "dE_rxn_atom_dft": -0.19515819250006183
+ },
+ "BaTi4O9": {
+  "x": 0.2,
+  "E_cation": -24.220648047868107,
+  "V_cation": 3.588594495781794e-29,
+  "atoms_per_cation": 2.8,
+  "ef_atom_dft": -3.509019186666668,
+  "mp_id": "mp-aaaaaesd",
+  "dE_rxn_atom_mlip": -0.1151117446613232,
+  "dE_rxn_atom_dft": -0.10332642285714337
+ }
+}
