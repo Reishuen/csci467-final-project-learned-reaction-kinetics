@@ -25,8 +25,8 @@ reaction/
     final_replay.py     rolling-origin replay of the 16 scans for any twin variant
     hybrid.py           twin + GP-on-residuals hybrid, scored against twin, GP and prior
     reactca_baseline.py ReactCA baseline scored on the same scans
-    fresh_labs.py       closed-loop campaigns on 24 fresh simulated labs
-    summarize.py        builds out/summary.json (Table 2 of the report)
+    fresh_labs.py       closed-loop campaigns on 24 simulated labs (Table 2)
+    summarize.py        builds out/summary.json (Table 1 of the report)
     fig_phantom.py      Figure 4
     out/                all results used in the report (JSON)
 src/nucleation_no/      small plotting helper imported by compare_reactca2.py
@@ -58,11 +58,11 @@ for t in v1_2048_0 gamma_2048_0_r8 hidden_2048_0_r8 v2_2048_0_r8; do python3 hyb
 python3 reactca_baseline.py
 
 # 4. Tables and figures
-python3 summarize.py                                    # Table 2 -> out/summary.json
+python3 summarize.py                                    # Table 1 -> out/summary.json
 python3 fig_phantom.py                                  # Figure 4 (needs the .npz files from step 1)
 cd ../../paper && python3 figures.py && python3 fig1.py # Figures 1-3
 
-# 5. Closed-loop campaigns on fresh simulated labs (Table 3); particle predictions are computed in 16 chunks
+# 5. Closed-loop campaigns on simulated labs (Table 2); particle predictions are computed in 16 chunks
 cd ../reaction/twin
 for c in 0 1 2 3 4 5 6 7; do python3 fresh_labs.py prior:$c; python3 fresh_labs.py post:$c; done
 python3 fresh_labs.py run                               # -> out/fresh_labs.json
