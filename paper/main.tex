@@ -9,13 +9,13 @@
 \usepackage{booktabs} % for professional tables
 \usepackage{amsmath}
 \usepackage{hyperref}
-\usepackage{xurl}
 
 \newcommand{\theHalgorithm}{\arabic{algorithm}}
 
 \usepackage[accepted]{icml2021}
 \hypersetup{colorlinks=true,allcolors=[rgb]{0.1,0.2,0.5}}
 \setlength{\emergencystretch}{1.5em}
+\makeatletter\g@addto@macro{\UrlBreaks}{\do\-}\makeatother
 
 \newcommand{\BTO}{BaTiO$_3$}
 \newcommand{\BCO}{BaCO$_3$}
@@ -171,6 +171,15 @@ The GP correction helps once the reaction is under way. After the reaction start
 
 Of the two physics refinements, separate interface energies help: the fitted values (0.24~J/m$^2$ for \BTO{}, 0.16 for \BTt{}) show that \BTt{} forms more easily. The hidden-Ba reservoir does not help; the data switch it off, converting under 1\% of the Ba. Section~\ref{sec:discussion} explains why.
 
+\begin{figure*}[t]
+\begin{center}
+\centerline{\includegraphics[width=0.92\textwidth]{fig_phantom.pdf}}
+\caption{The Ba$_2$TiO$_4$ error. Left: XRD (dots), the twin fitted to all scans (solid lines), and the twin refitted with Ba$_2$TiO$_4$ treated as invisible to XRD (dashed lines), for scans 11--16. The twin predicts about 0.12 Ba$_2$TiO$_4$ (thick red line), but XRD sees none. Right: Ba share of the crystalline phases, Ba/(Ba+Ti). The twin always holds 0.50; removing its Ba$_2$TiO$_4$ gives 0.455, close to the measured 0.446.}
+\label{fig:phantom}
+\end{center}
+\vskip -0.3in
+\end{figure*}
+
 \subsection{Choosing Experiments}
 
 \begin{table}[t]
@@ -199,14 +208,7 @@ ReactCA cannot choose experiments, because it does not learn from their results,
 \section{Discussion}
 \label{sec:discussion}
 
-\begin{figure*}[t]
-\begin{center}
-\centerline{\includegraphics[width=0.92\textwidth]{fig_phantom.pdf}}
-\caption{The Ba$_2$TiO$_4$ error. Left: XRD (dots), the twin fitted to all scans (solid lines), and the twin refitted with Ba$_2$TiO$_4$ treated as invisible to XRD (dashed lines), for scans 11--16. The twin predicts about 0.12 Ba$_2$TiO$_4$ (thick red line), but XRD sees none. Right: Ba share of the crystalline phases, Ba/(Ba+Ti). The twin always holds 0.50; removing its Ba$_2$TiO$_4$ gives 0.455, close to the measured 0.446.}
-\label{fig:phantom}
-\end{center}
-\vskip -0.3in
-\end{figure*}
+
 
 \begin{table}[t]
 \caption{Error analysis of the final models: the scans with the largest errors, grouped by cause. ``Explained'' means the error disappears when Ba$_2$TiO$_4$ is treated as invisible to XRD.}
