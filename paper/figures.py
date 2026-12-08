@@ -5,6 +5,7 @@ import csv, json
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.ticker
 plt.rcParams.update({"font.family": "serif", "font.size": 7.5})
 T_DIR = "../reaction/twin"
 
@@ -33,5 +34,5 @@ for name, lab, c, ls in [("Prior", "Physics prior", "#999999", ":"), ("Twin v1",
 for a in ax:
     a.axvspan(12.5, 15.5, color="#f2e6c9", zorder=0); a.set_xlabel("scans seen"); a.set_xticks([3, 6, 9, 12, 15])
 ax[0].set_ylabel("error on unseen scans"); ax[1].set_ylabel("90% band coverage"); ax[1].set_ylim(0, 1.05)
-ax[1].axhline(0.9, color="k", lw=0.6, ls=":"); ax[0].legend(fontsize=6.3, frameon=False, ncol=2, loc="upper left"); ax[0].set_ylim(0, 0.2)
+ax[1].axhline(0.9, color="k", lw=0.6, ls=":"); ax[1].yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0)); ax[1].set_ylabel("coverage of 90% band"); ax[0].legend(fontsize=6.3, frameon=False, ncol=2, loc="upper left"); ax[0].set_ylim(0, 0.2)
 fig.tight_layout(); fig.savefig("fig_forecast.pdf")

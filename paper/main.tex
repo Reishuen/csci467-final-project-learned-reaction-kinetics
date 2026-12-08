@@ -37,18 +37,20 @@
 ]
 
 \begin{abstract}
-ReactCA predicts which phases form when powders react, using a hand-set rule for how fast each reaction runs. We ask whether a model that learns from measurements can do better. Our physics twin is a kinetic Monte Carlo simulator whose reaction barriers are updated by Bayesian inference after every in-situ X-ray diffraction (XRD) scan; a Gaussian process (GP) fitted to its errors turns it into a hybrid. On 16 scans of the reaction BaCO$_3$ + TiO$_2$ $\rightarrow$ BaTiO$_3$, learning halves ReactCA's forecast error (0.134 to 0.067), and the learned models stay close to calibrated: their 90\% bands contain 86--95\% of later measurements. A black-box GP is slightly more accurate (0.059) but overconfident, with only 62\% coverage. When choosing experiments, the twin needs half as many anneals as GP-based Bayesian optimization (3.4 against 6.8). One error survives learning, and ReactCA shares it: both predict a Ba-rich phase, Ba$_2$TiO$_4$, that XRD never detects. Our analysis suggests this phase forms but cannot be seen, and that removing the error needs a rule for which product forms rather than better rates.
+ReactCA predicts which phases form when powders react, using a hand-set rule for how fast each reaction runs. We ask whether a model that learns from measurements can do better. Our physics twin is a kinetic Monte Carlo simulator whose reaction barriers are updated by Bayesian inference after every in-situ X-ray diffraction (XRD) scan; a Gaussian process (GP) fitted to its errors turns it into a hybrid. On 16 scans of the reaction BaCO$_3$ + TiO$_2$ $\rightarrow$ BaTiO$_3$, learning halves ReactCA's forecast error (0.134 to 0.067), and the learned models stay close to calibrated: their 90\% bands contain 86--95\% of later measurements. A black-box GP is slightly more accurate (0.059) but overconfident, with only 62\% coverage. When choosing experiments, the twin needs half as many anneals as GP Bayesian optimization (3.4 against 6.8). One error survives learning, and ReactCA shares it: both predict a Ba-rich phase, Ba$_2$TiO$_4$, that XRD never detects. Our analysis suggests this phase forms but cannot be seen, and that removing the error needs a rule for which product forms rather than better rates.
 \end{abstract}
 
 \section{Introduction}
 
 AI can now predict millions of stable crystals \citep{merchant2023}, but making them remains the bottleneck \citep{kovnir2021, szymanski2023alab}. Most solid-state syntheses fail because unwanted impurity phases form between the starting powders \citep{mcdermott2023}. Simulators such as ReactCA \citep{gallant2025} aim to predict these phases before anyone enters the lab. ReactCA sets how fast each reaction runs with a hand-set rule based only on reaction energy and temperature, and in \BTO{} recipes it predicts Ba-rich impurities that are not observed.
 
-This project asks whether a model that learns from measurements can beat ReactCA. For a chemist, a useful forecast must be accurate, and its uncertainty must be calibrated, because the uncertainty decides which experiment to run next. We therefore judge every method on both. We learn from a single time-resolved experiment by design. Large datasets of reaction pairs, such as the Precursor Genome \citep{walters2026}, measure each pair at one temperature: they show which reaction wins, but not how its rate changes with temperature. A time-resolved recording shows the rates directly.
+We ask whether a model that learns from measurements can beat ReactCA. For a chemist, a useful forecast must be accurate, and its uncertainty must be calibrated, because the uncertainty decides which experiment to run next. We therefore judge every method on both.
 
-Our approach is summarized in Figure~\ref{fig:overview}. We start from physics: a kinetic Monte Carlo (kMC) simulator whose reaction barriers come from atomistic calculations. After each XRD scan we update those barriers by Bayesian inference, so the simulator, which we call the \emph{twin}, gradually fits the experiment. We then add a GP that learns what the twin still gets wrong, giving a \emph{hybrid}. We compare these models with ReactCA, with a black-box GP that learns from the data alone, and, for choosing experiments, with GP-based Bayesian optimization.
+To learn reaction rates, we need data that show them. Large datasets of reaction pairs, such as the Precursor Genome \citep{walters2026}, measure each pair at one temperature: they show which reaction wins, but not how its rate changes with temperature. A time-resolved recording shows the rates directly, so we learn from one such experiment.
 
-Our contribution is a direct, scan-by-scan comparison of learned and hand-set reaction physics on real data, scored on both accuracy and calibration. The comparison shows where learning helps, where a black-box model is enough, and where neither works. That last case points to a specific gap: one phase that every model gets wrong, including ReactCA, appears to be invisible to XRD, and it depends on which product forms rather than on how fast.
+Our approach is summarized in Figure~\ref{fig:overview}. We start from physics: a kinetic Monte Carlo (kMC) simulator whose reaction barriers come from atomistic calculations. After each XRD scan we update those barriers by Bayesian inference, so the simulator, which we call the \emph{twin}, gradually fits the experiment. We then add a GP that learns what the twin still gets wrong, giving a \emph{hybrid}. We compare these models with ReactCA, with a black-box GP that learns from the data alone, and, for choosing experiments, with GP Bayesian optimization.
+
+Our contribution is a direct, scan-by-scan comparison of learned and hand-set reaction physics on real data, scored on both accuracy and calibration. The comparison shows where learning helps, where a black-box model is enough, and where neither works. That last case points to a specific gap. Every model, including ReactCA, predicts one phase that XRD never detects, and the phase may be present but invisible. Whether it forms is decided by the competition between reaction products, which learning rates alone cannot settle.
 
 \begin{figure*}[t]
 \begin{center}
@@ -63,7 +65,7 @@ Our contribution is a direct, scan-by-scan comparison of learned and hand-set re
 
 Solid-state synthesis proceeds through a sequence of reactions between pairs of phases \citep{miura2021}, and which product forms first depends on kinetics as well as thermodynamics \citep{bianchini2020}. Reaction networks \citep{mcdermott2021} find likely pathways but not phase amounts. ReactCA \citep{gallant2025} simulates phase amounts over time but scores reactions with a hand-set rule. Our simulator instead uses nucleation and transport rates whose barriers come from nudged-elastic-band calculations \citep{henkelman2000} with a machine-learned interatomic potential (MLIP) \citep{batatia2022}, and it fits those barriers to measurements.
 
-Other work ranks or recommends syntheses without fitting kinetics: selectivity metrics \citep{mcdermott2023}, nucleation-barrier rankings \citep{aykol2021}, and models trained on published recipes \citep{he2023, huo2022}. Autonomous labs such as ARROWS3 and the A-Lab \citep{szymanski2023arrows, szymanski2023alab} learn from observed intermediates, but they choose precursors using thermodynamics rather than fitted rates. For choosing experiments, the standard black-box method is Bayesian optimization \citep{shahriari2016}.
+Other work ranks or recommends syntheses without fitting kinetics: selectivity metrics \citep{mcdermott2023}, nucleation-barrier rankings \citep{aykol2021}, and models trained on published recipes \citep{he2023, huo2022}. Autonomous labs such as ARROWS3 and the A-Lab \citep{szymanski2023arrows, szymanski2023alab} learn from observed intermediates, but they choose precursors using thermodynamics rather than fitted rates. For choosing experiments, the standard black-box method is GP Bayesian optimization \citep{shahriari2016}.
 
 Combining physics with learning is an active theme in scientific machine learning \citep{karniadakis2021}. Our Bayesian update is simulation-based inference \citep{cranmer2020} with population Monte Carlo \citep{cappe2004}. The hybrid follows \citet{kennedy2001}, who model measurements as simulator output plus a GP correction. They fit both together; we fit the physics first and the correction second \citep{liu2009}, so that the GP cannot absorb effects the physics should explain.
 
@@ -78,23 +80,23 @@ Combining physics with learning is an active theme in scientific machine learnin
 \vskip -0.3in
 \end{figure}
 
-When a mixture of \BCO{} and \TO{} powders is heated, nothing happens until a threshold temperature; then the powders react, passing through intermediate phases before forming \BTO{}. Our data are 16 in-situ XRD scans of this reaction \citep{mcdermott2023, gallant2025}, each giving the mole fractions of six phases (Figure~\ref{fig:data}). We digitized them from the published figure, with an error of about $\pm0.02$. The task is: given the scans so far, predict the phase fractions of every later scan with a 90\% band, and choose the next experiment, an \emph{anneal} (a temperature and hold time).
+When a mixture of \BCO{} and \TO{} powders is heated, nothing happens until a threshold temperature; then the powders react, passing through intermediate phases before forming \BTO{}. Our data are 16 in-situ XRD scans of this reaction \citep{mcdermott2023, gallant2025}, each giving the mole fractions of six phases (Figure~\ref{fig:data}). We digitized them from the published figure, with an error of about $\pm0.02$. The task is to predict, from the scans so far, the phase fractions of every later scan with a 90\% band, and to choose the next experiment, an \emph{anneal} (a temperature and hold time).
 
 Because the scans are ordered in time, we evaluate as the experiment unfolds: after seeing scans $1$ to $k$, a model predicts scans $k{+}1$ to 16. We report the average over $k = 3$ to 15.
 
 A single recording cannot test how well a method chooses experiments, so we also simulate labs. Each simulated lab hides a set of barriers drawn from the twin's posterior after the real XRD and responds to any anneal with a noisy simulated XRD measurement. A method may run up to 10 anneals and must reach 95\% \BTO{} near the lowest feasible temperature. We use 24 labs, 16 of which can reach the target.
 
-We measure \emph{error} as the mean absolute error in mole fraction, split into near forecasts (one to three scans ahead) and far forecasts (four or more). We measure calibration by \emph{coverage}, the fraction of later measurements that fall inside a method's 90\% band. A calibrated method has coverage near 0.90; higher means its bands are wider than needed, and lower means it is overconfident. We also report one-step-ahead $R^2$. For simulated labs we count the anneals needed to reach the target, with a failure counted as 11.
+We measure \emph{error} as the mean absolute error in mole fraction, split into near forecasts (one to three scans ahead) and far forecasts (four or more). We measure calibration by \emph{coverage}, the percentage of later measurements that fall inside a method's 90\% band. A calibrated method has coverage near 90\%; higher means its bands are wider than needed, and lower means it is overconfident. We also report one-step-ahead $R^2$. For simulated labs we count the anneals needed to reach the target, with a failure counted as 11.
 
 \section{Methods}
 
 \subsection{Baseline: ReactCA}
 
-ReactCA is our main baseline. It does not learn from measurements, so its forecast of a later scan is simply its prediction for that scan. We digitized its published prediction for this recipe \citep{gallant2025} and aligned it to our 16 scans using the measured curves in the same figure, which share its time axis (alignment error 0.027). ReactCA gives no uncertainty, so it has no coverage. We also use three simpler baselines: the twin with its starting barriers and no learning (the \emph{physics prior}), a \emph{black-box GP} per phase that learns from the scans alone, and, for choosing experiments, GP-based Bayesian optimization and a grid sweep.
+ReactCA is our main baseline. It does not learn from measurements, so its forecast of a later scan is simply its prediction for that scan. We digitized its published prediction for this recipe \citep{gallant2025} and aligned it to our 16 scans using the measured curves in the same figure, which share its time axis (alignment error 0.027). ReactCA gives no uncertainty, so it has no coverage. We also use three simpler baselines: the twin with its starting barriers and no learning (the \emph{physics prior}), a \emph{black-box GP} per phase that learns from the scans alone, and, for choosing experiments, GP Bayesian optimization and a grid sweep.
 
 \subsection{Twin}
 
-The twin is a kMC simulator on a $32\times32$ grid in which each cell holds one phase. Neighbouring phases react at a rate set by two barriers: one for forming a new product (nucleation) and one for moving material through the product layers between grains (transport). Every reaction conserves Ba and Ti. The starting estimate of the nucleation barrier, $4.81\pm0.30$~eV, comes from an MLIP calculation; the transport barrier ($2.50\pm0.30$~eV) and the interface energy of \BtT{}, the energy cost of creating its boundary, which controls how easily it nucleates, are given broad ranges. A further parameter converts each scan's time into simulated time. One simulated anneal takes under half a second.
+The twin is a kMC simulator on a $32\times32$ grid in which each cell holds one phase. Neighbouring phases react at a rate set by two barriers: one for forming a new product (nucleation) and one for moving material through the product layers between grains (transport). Every reaction conserves Ba and Ti. The starting estimate of the nucleation barrier, $4.81\pm0.30$~eV, comes from an MLIP calculation. The transport barrier ($2.50\pm0.30$~eV) and the interface energy of \BtT{} are given broad ranges; the interface energy is the cost of creating the new phase's boundary, so it controls how easily that phase nucleates. A final parameter is the hold time at each scan, which the published data do not report. One simulated anneal takes under half a second.
 
 After each scan we update these parameters with Bayes' rule. We keep 2,048 candidate parameter sets, weight each by how well its simulation matches the scans so far (a Gaussian likelihood with noise 0.035), and replace poorly matching candidates with new simulations near the good ones (population Monte Carlo). The weighted candidates give a forecast with a 90\% band. The next anneal is chosen by Thompson sampling: draw one plausible parameter set and run the anneal it predicts will work.
 
@@ -114,12 +116,12 @@ Near the scans already seen, the GP corrects the twin's systematic errors, which
 
 \subsection{Hyperparameters}
 
-The hybrid's main setting is the shortest length scale its GP may use. We tried five values using only the forecasts made before the reaction starts, so the choice never sees the reaction we are trying to predict. All five gave the same error, because the twin makes almost no errors there for the GP to learn, so we used the smallest. For the twin, the refined models needed eight rounds of new simulations per scan instead of three to stay well sampled; with both refinements together, even eight rounds were not enough. All code is in Python and C, and replaying the full experiment takes one to three minutes on four CPU cores.
+The hybrid's main hyperparameter is the shortest length scale its GP may use. We tried five values using only the forecasts made before the reaction starts, so the choice never sees the reaction we are trying to predict. All five gave the same error, because the twin makes almost no errors there for the GP to learn, so we used the smallest. For the twin, the refined models needed eight rounds of new simulations per scan instead of three to stay well sampled; with both refinements together, even eight rounds were not enough. All code is in Python and C, and replaying the full experiment takes one to three minutes on four CPU cores.
 
 \begin{figure*}[t]
 \begin{center}
 \centerline{\includegraphics[width=0.92\textwidth]{fig_forecast.pdf}}
-\caption{Forecasts as the experiment unfolds. Left: error on the scans not yet seen. Right: share of those scans inside the 90\% band (dotted line: 0.90). The shaded region is after the reaction has started. ReactCA's error stays near 0.13 throughout; the learned models improve as data arrive.}
+\caption{Forecasts as the experiment unfolds. Left: error on the scans not yet seen. Right: coverage, the percentage of those scans inside the 90\% band (dotted line: 90\%). The shaded region is after the reaction has started. ReactCA's error stays near 0.13 throughout; the learned models improve as data arrive.}
 \label{fig:forecast}
 \end{center}
 \vskip -0.3in
@@ -129,10 +131,10 @@ The hybrid's main setting is the shortest length scale its GP may use. We tried 
 
 \subsection{Learning Against ReactCA}
 
-Table~\ref{tab:main} and Figure~\ref{fig:forecast} compare all forecasters with ReactCA. ReactCA's average error is 0.134 and its one-step $R^2$ only 0.38. It predicts the reaction starting near 900~K, about 280~K too early, and puts about half of the material into phases that XRD never shows.
+Table~\ref{tab:main} and Figure~\ref{fig:forecast} compare all forecasters with ReactCA. ReactCA's error is 0.134 and its one-step $R^2$ only 0.38. It predicts the reaction starting near 900~K, about 280~K too early, and puts about half of the material into phases that XRD never shows.
 
 \begin{table}[t]
-\caption{Forecasting the real XRD, averaged over forecasts made after 3 to 15 scans. Error is the mean absolute error in mole fraction; coverage is the fraction of later measurements inside the 90\% band (calibrated: 0.90); $R^2$ is for one-step-ahead forecasts.}
+\caption{Forecasting the real XRD, averaged over forecasts made after 3 to 15 scans. Error is the mean absolute error in mole fraction; coverage is the percentage of later measurements inside the 90\% band (calibrated: 90\%); $R^2$ is for one-step-ahead forecasts.}
 \label{tab:main}
 \vskip 0.1in
 \begin{center}
@@ -142,16 +144,16 @@ Table~\ref{tab:main} and Figure~\ref{fig:forecast} compare all forecasters with 
 \toprule
  & \multicolumn{3}{c}{Error} & & \\
 \cmidrule(lr){2-4}
-Method & Near & Far & All & Coverage & $R^2$ \\
+Method & Near & Far & All & Cov.\ (\%) & $R^2$ \\
 \midrule
 ReactCA (baseline) & .125 & .137 & .134 & -- & .38 \\
-Physics prior      & .066 & .113 & .100 & .92 & .76 \\
-Twin               & .042 & .114 & .078 & .86 & .94 \\
-Twin+hidden Ba     & .042 & .098 & .072 & .86 & .94 \\
-Twin+$\gamma$      & .040 & .097 & .069 & \textbf{.90} & .94 \\
-Hybrid             & .038 & .115 & .076 & \textbf{.90} & \textbf{.96} \\
-Hybrid+$\gamma$    & .035 & .098 & .067 & .95 & \textbf{.96} \\
-Black-box GP       & \textbf{.028} & \textbf{.090} & \textbf{.059} & .62 & .95 \\
+Physics prior      & .066 & .113 & .100 & 92 & .76 \\
+Twin               & .042 & .114 & .078 & 86 & .94 \\
+Twin+hidden Ba     & .042 & .098 & .072 & 86 & .94 \\
+Twin+$\gamma$      & .040 & .097 & .069 & \textbf{90} & .94 \\
+Hybrid             & .038 & .115 & .076 & \textbf{90} & \textbf{.96} \\
+Hybrid+$\gamma$    & .035 & .098 & .067 & 95 & \textbf{.96} \\
+Black-box GP       & \textbf{.028} & \textbf{.090} & \textbf{.059} & 62 & .95 \\
 \bottomrule
 \end{tabular}
 \end{small}
@@ -159,11 +161,13 @@ Black-box GP       & \textbf{.028} & \textbf{.090} & \textbf{.059} & .62 & .95 \
 \vskip -0.1in
 \end{table}
 
-Learning from the scans is what beats ReactCA. On average the physics prior already has a lower error (0.100), but only because it is right before the reaction starts; afterwards it is worse than ReactCA (0.15--0.16), because its starting barriers place the reaction at the wrong temperature. Updating the barriers from the scans fixes the timing and brings the error to 0.078. Separate interface energies bring it to 0.069, and the GP correction to 0.067, half of ReactCA's.
+Learning from the scans is what beats ReactCA. On average the physics prior already has a lower error (0.100), but all of that gain comes before the reaction starts. Afterwards the prior is worse than ReactCA (0.15--0.16), because its starting barriers place the reaction at the wrong temperature. Updating the barriers from the scans fixes the timing and brings the error to 0.078. Separate interface energies bring it to 0.069, and the GP correction to 0.067, half of ReactCA's.
 
-The learned models are also calibrated. Twin+$\gamma$ and the Hybrid have coverage of 0.90, exactly on target; Hybrid+$\gamma$ reaches 0.95, slightly conservative. The black-box GP is the most accurate model, with an error of 0.059, but its bands are about seven times narrower than the twin's (mean width 0.03 against 0.24) and contain only 62\% of later measurements, falling to 33\% just before the reaction starts. It forecasts well when the next scan looks like the last one, but it cannot anticipate the reaction.
+The learned models are also calibrated. Twin+$\gamma$ and the Hybrid have coverage of 90\%, exactly on target, and Hybrid+$\gamma$ reaches 95\%, slightly conservative.
 
-The GP correction helps once the reaction is under way. After it starts, the Hybrid cuts the twin's error at 15 scans from 0.051 to 0.032 and raises coverage from 0.67--0.75 to 0.92--1.0; before it starts, the Hybrid equals the twin, since there is nothing to correct. Phase by phase, the hybrid is strongest on \BTt{} (one-step $R^2$ 0.54, against 0.43 for the twin and 0.13 for the black-box GP), the intermediate whose sudden appearance the black-box GP cannot extrapolate. The black-box GP remains best on \BTO{} (0.88), which grows smoothly.
+The black-box GP is the most accurate model, with an error of 0.059, but its bands are about seven times narrower than the twin's (mean width 0.03 against 0.24) and contain only 62\% of later measurements, falling to 33\% just before the reaction starts. It forecasts well when the next scan looks like the last one, but it cannot anticipate the reaction.
+
+The GP correction helps once the reaction is under way. After the reaction starts, the Hybrid cuts the twin's error at 15 scans from 0.051 to 0.032 and raises coverage from 67--75\% to 92--100\%. Before the reaction starts, the Hybrid equals the twin, since there is nothing to correct. Phase by phase, the hybrid is strongest on \BTt{} (one-step $R^2$ 0.54, against 0.43 for the twin and 0.13 for the black-box GP), the intermediate whose sudden appearance the black-box GP cannot extrapolate. The black-box GP remains best on \BTO{} (0.88), which grows smoothly.
 
 Of the two physics refinements, separate interface energies help: the fitted values (0.24~J/m$^2$ for \BTO{}, 0.16 for \BTt{}) show that \BTt{} forms more easily. The hidden-Ba reservoir does not help; the data switch it off, converting under 1\% of the Ba. Section~\ref{sec:discussion} explains why.
 
@@ -190,7 +194,7 @@ Grid sweep                       & 12/16 & 9.4 (9) \\
 \vskip -0.1in
 \end{table}
 
-ReactCA cannot choose experiments, because it does not learn from their results, so here we compare the twin with Bayesian optimization (Table~\ref{tab:campaign}). The labs are drawn from the twin's own posterior after the real XRD, so a twin that starts from that posterior begins close to the truth; its 2.2 anneals are a best case. The fair comparison starts both methods without the real data: the twin from its physics prior needs 3.4 anneals, and GP Bayesian optimization needs 6.8. The physics tells the twin roughly where the reaction starts before any experiment, while the GP has to find it by trial. A second, independent set of 24 labs gives the same ranking (4.2 against 7.2 anneals).
+ReactCA cannot choose experiments, because it does not learn from their results, so here we compare the twin with GP Bayesian optimization (Table~\ref{tab:campaign}). The labs are drawn from the twin's own posterior after the real XRD, so a twin that starts from that posterior begins close to the truth; its 2.2 anneals are a best case. The fair comparison starts both methods without the real data: the twin from its physics prior needs 3.4 anneals, and GP Bayesian optimization needs 6.8. The physics tells the twin roughly where the reaction starts before any experiment, while the GP has to find it by trial. A second, independent set of 24 labs gives the same ranking (4.2 against 7.2 anneals).
 
 \section{Discussion}
 \label{sec:discussion}
@@ -228,11 +232,13 @@ Digitization noise ($<$0.02) & 1--12 & -- \\
 
 We examined every scan with a large error for each final model; with 16 scans, this covers all of them. The errors fall into the groups in Table~\ref{tab:errors}. The largest errors for every method come just before the reaction starts, because nothing in the earlier scans shows when it will. The black-box GP recovers fastest afterwards because it only needs the latest trend.
 
-The most persistent error is \BtT{}: after the reaction starts, every version of the twin predicts about 0.12 of this Ba-rich phase, three to four standard deviations above the data, while XRD sees none. Neither refinement removes it. Our explanation is that the Ba missing from the measurements is exactly where the model puts \BtT{}. The twin conserves Ba, so its crystalline phases always hold equal amounts of Ba and Ti, but the measured crystalline phases are Ba-poor (Ba share 0.446 at the last scan). Removing the twin's \BtT{} leaves a Ba share of 0.455, close to the measurement (Figure~\ref{fig:phantom}, right). A Ba-rich layer may therefore form between the grains, as the model predicts, while being too thin or disordered for XRD to detect. This also explains the two other failures. The hidden-Ba reservoir hid Ba in the wrong place, in unreacted \BCO{}, so the data switched it off. And every model predicts too little \BTt{}, because conserving Ba forces the twin to pair each Ti-rich \BTt{} with a Ba-rich partner.
+The most persistent error is \BtT{}: after the reaction starts, every version of the twin predicts about 0.12 of this Ba-rich phase, three to four standard deviations above the data, while XRD sees none. Neither refinement removes it. Our explanation is that the model's \BtT{} accounts for the Ba missing from the measurements. The twin conserves Ba, so its crystalline phases always hold equal amounts of Ba and Ti, but the measured crystalline phases are Ba-poor (Ba share 0.446 at the last scan). Removing the twin's \BtT{} leaves a Ba share of 0.455, close to the measurement (Figure~\ref{fig:phantom}, right). A Ba-rich layer may therefore form between the grains, as the model predicts, while being too thin or disordered for XRD to detect.
+
+This explanation also accounts for the other two errors. The hidden-Ba reservoir hid Ba in the wrong place, in unreacted \BCO{}, so the data switched it off. Every model also predicts too little \BTt{}, because conserving Ba forces the twin to pair each Ti-rich \BTt{} with a Ba-rich partner.
 
 To test this explanation, we refitted the twin with \BtT{} treated as invisible to XRD, adding no parameters. The error after the reaction starts disappears: at 14 and 15 scans the forecast error falls to 0.021 and 0.023, matching or beating the black-box GP, and the remaining scans lie within 2.1, 0.9 and 1.4 standard deviations of the forecast. Only the surprise at the start of the reaction remains. Because we formed this explanation after seeing the data, it needs confirmation on a new experiment.
 
-The same phase is ReactCA's best-known failure. At the last scan ReactCA predicts 0.115 \BtT{} and the twin 0.119, while XRD measures none. Learning the rates fixed ReactCA's timing and halved its error, but it could not remove this phase. Whether \BtT{} forms depends on which product appears first at each interface, a question of \emph{selection} rather than rate. Rates are best learned from time-resolved data like ours, and selection from many reaction pairs, so the two kinds of data are complementary. Our analysis also suggests that part of ReactCA's overprediction may be real material that XRD cannot see.
+ReactCA makes the same error. At the last scan ReactCA predicts 0.115 \BtT{} and the twin 0.119, while XRD measures none. Learning the rates fixed ReactCA's timing and halved its error, but it could not remove this phase. Whether \BtT{} forms depends on which product appears first at each interface, a question of \emph{selection}. Rates are best learned from time-resolved data like ours, and selection from many reaction pairs, so the two kinds of data are complementary. Our analysis also suggests that part of ReactCA's overprediction may be real material that XRD cannot see.
 
 Two results differed from our expectations. We expected the hybrid to match the black-box GP's accuracy; it closed about half of the gap, and only after the reaction started, because a single smooth recording leaves little for the GP to learn before then. We expected the refinements to remove the \BtT{} error; they improved calibration instead, and the error turned out to have a different cause.
 
@@ -240,7 +246,7 @@ The study has limits. It rests on one real recording, digitized with an error co
 
 \section{Conclusion}
 
-A model that learns from measurements can beat a hand-set reaction rule: updating a physics simulator after every XRD scan halves ReactCA's forecast error while keeping its uncertainty calibrated, and it chooses experiments in half as many tries as black-box Bayesian optimization. Three lessons stand out. Accuracy and calibration must be measured separately, since the most accurate model here was also the most overconfident. Physics earns its place by being right far from the data, and a GP correction helps only where there is structure left to learn. Finally, learning rates has a limit: the error that survives in every model, including ReactCA, appears to be a phase XRD cannot see, and fixing it requires learning which product forms, not how fast.
+A model that learns from measurements can beat a hand-set reaction rule. Updating a physics simulator after every XRD scan halves ReactCA's forecast error while keeping its uncertainty calibrated, and the updated simulator chooses experiments in half as many tries as GP Bayesian optimization. Three lessons stand out. Accuracy and calibration must be measured separately, since the most accurate model here was also the most overconfident. Physics earns its place by being right far from the data, and a GP correction helps only where there is structure left to learn. Finally, learning rates has a limit: the error that survives in every model, including ReactCA, appears to be a phase XRD cannot see, and fixing it requires learning which product forms, not how fast.
 
 All code, the digitized XRD table and the commands that produce every table and figure are available at \url{https://github.com/Reishuen/csci467-final-project-learned-reaction-kinetics} (see the README). Claude (Anthropic) was used to help with the code for this project.
 

@@ -3,6 +3,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.ticker
 from matplotlib.patches import FancyBboxPatch, Rectangle, Arc, Circle
 plt.rcParams.update({"font.size": 7, "font.family": "serif"})
 fig = plt.figure(figsize=(6.9, 4.5))
@@ -76,7 +77,7 @@ c = fig.add_axes([0.075, 0.08, 0.40, 0.37])
 pts = [("ReactCA", 0.134, None, "#b03030"), ("Physics prior", 0.100, 0.92, "#999999"), ("Twin", 0.078, 0.86, "#1f77b4"),
        ("Twin+$\\gamma$", 0.069, 0.90, "#2ca02c"), ("Hybrid+$\\gamma$", 0.067, 0.95, "#7a5aa0"), ("Black-box GP", 0.059, 0.62, "#d62728")]
 c.axhspan(0.85, 0.95, color="#e3f1e3", zorder=0); c.axhline(0.90, color="#2a7a2a", lw=0.6, ls=":")
-c.text(0.148, 0.965, "well calibrated (target 0.90)", fontsize=5.8, color="#2a7a2a", ha="left")
+c.text(0.148, 0.965, "well calibrated (target 90%)", fontsize=5.8, color="#2a7a2a", ha="left")
 for name, e, cv, col in pts:
     if cv is None:
         c.scatter(e, 0.30, s=26, marker="x", color=col, zorder=3); c.text(e, 0.36, "ReactCA\n(no band)", fontsize=5.8, ha="center", color=col)
@@ -87,7 +88,7 @@ pos = {"Physics prior": (0.1035, 0.80, "left"), "Twin": (0.079, 0.75, "center"),
 for name, e, cv, col in pts[1:]:
     xx, yy, ha = pos[name]; c.text(xx, yy, name, fontsize=5.8, color=col, ha=ha)
 c.annotate("", xy=(0.0705, 0.93), xytext=(0.128, 0.42), arrowprops=dict(arrowstyle="-|>", color="#555", lw=0.8, connectionstyle="arc3,rad=-0.25"))
-c.set_xlim(0.15, 0.05); c.set_ylim(0.2, 1.06)
+c.set_xlim(0.15, 0.05); c.set_ylim(0.2, 1.06); c.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
 c.set_xlabel("average forecast error (lower is better) $\\rightarrow$", fontsize=6.3); c.set_ylabel("coverage of 90% band", fontsize=6.3)
 c.tick_params(labelsize=5.8); c.set_title("(c) Error and calibration against ReactCA", fontsize=7.5, weight="bold", loc="left", x=-0.12)
 
